@@ -1,12 +1,22 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { SITE_NAME, absoluteUrl } from '@/lib/site';
 import { MODEL_STEPS } from './_model-steps';
 import { REPO_URL, STEPS, type DocStep } from './_steps';
 
+const DOCS_TITLE = 'Guide — build one with your own model';
+const DOCS_DESCRIPTION =
+  'Generate a 3D model from reference images, assemble it in Blender, then tune the camera in /studio and publish. Step by step.';
+const DOCS_URL = absoluteUrl('/docs');
+const DOCS_IMAGE = [{ url: '/og.jpg', width: 1200, height: 630, alt: DOCS_TITLE }];
+
 export const metadata: Metadata = {
-  title: 'Guide — build one with your own model',
-  description:
-    'Generate a 3D model from reference images, assemble it in Blender, then tune the camera in /studio and publish. Step by step.',
+  title: DOCS_TITLE,
+  description: DOCS_DESCRIPTION,
+  alternates: { canonical: DOCS_URL },
+  robots: { index: true, follow: true },
+  openGraph: { title: DOCS_TITLE, description: DOCS_DESCRIPTION, url: DOCS_URL, type: 'article', siteName: SITE_NAME, images: DOCS_IMAGE },
+  twitter: { card: 'summary_large_image', title: DOCS_TITLE, description: DOCS_DESCRIPTION, images: DOCS_IMAGE },
 };
 
 /**
