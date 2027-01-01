@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { DEFAULT_CONTENT } from './(public)/_content/copy';
+import { SITE_NAME, SITE_URL, showcaseTitle } from '@/lib/site';
 import './globals.css';
 
 // Self-hosted from the @fontsource packages: no runtime request to a font CDN,
@@ -32,9 +33,11 @@ const jetBrainsMono = localFont({
 export const metadata: Metadata = {
   // Card images are declared as absolute paths; without this the crawler gets
   // "/og.jpg" and has nothing to resolve it against.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://scroll-3d.rahmanef.com'),
-  title: DEFAULT_CONTENT.title,
+  metadataBase: new URL(SITE_URL),
+  title: showcaseTitle(DEFAULT_CONTENT.title),
   description: DEFAULT_CONTENT.description,
+  applicationName: SITE_NAME,
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

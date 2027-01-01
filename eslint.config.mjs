@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Committed codegen output — it carries its own blanket eslint-disable.
     "convex/_generated/**",
+    // Vendored three.js Draco decoder (copied from node_modules at three 0.185.1).
+    // Third-party minified code, never edited here.
+    "public/draco/**",
   ]),
   {
     rules: {

@@ -2,6 +2,7 @@ import { cacheLife, cacheTag } from 'next/cache';
 import type { Metadata } from 'next';
 import { preload } from 'react-dom';
 import { SHOWCASE_TAG, loadShowcase } from '@/lib/showcase-source';
+import { SITE_NAME, absoluteUrl, showcaseJsonLd, showcaseTitle } from '@/lib/site';
 import { SiteNav } from './_components/site-nav';
 import { TalentShowcase } from './_components/talent-showcase';
 
@@ -26,14 +27,24 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const { content } = await loadShowcase();
   const { title, description } = content;
+  const metaTitle = showcaseTitle(title);
+  const url = absoluteUrl('/');
 
   const images = [{ url: OG_IMAGE, width: 1200, height: 630, alt: `${title} — ${description}` }];
 
   return {
-    title,
+    title: metaTitle,
     description,
-    openGraph: { title, description, type: 'website', siteName: content.brand || title, images },
-    twitter: { card: 'summary_large_image', title, description, images },
+    robots: { index: true, follow: true },
+    openGraph: {
+      title: metaTitle,
+      description,
+      url,
+      type: 'website',
+      siteName: content.brand || SITE_NAME,
+      images,
+    },
+    twitter: { card: 'summary_large_image', title: metaTitle, description, images },
   };
 }
 
@@ -61,8 +72,20 @@ export default async function HomePage() {
   const bundled = showcase.modelUrl.startsWith('/');
   preload(showcase.modelUrl, { as: 'fetch', ...(bundled ? {} : { crossOrigin: 'anonymous' }) });
 
+  const jsonLd = showcaseJsonLd(showcase.content);
+  const canonical = absoluteUrl('/');
+
   return (
     <>
+      {/* Next's metadata resolver drops the trailing slash on the root URL;
+          this keeps the canonical href exactly https://scroll-3d.rahmanef.com/ */}
+      <link rel="canonical" href={canonical} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
       <TalentShowcase {...showcase} />
       <SiteNav />
     </>
